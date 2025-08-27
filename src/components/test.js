@@ -9,6 +9,22 @@ export function extendKey(curr_key, plen) {
     return curr_key;
 }
 
-// const key = "hell";
-// const new_key = extendKey(key, 15);
-// console.log(new_key);
+export function encrypt(key, plaintext){
+    let cipherstring = "";
+    let a = "A";
+    for(let i = 0; i < plaintext.length; i++){
+        let k = key.charCodeAt(i) - a.charCodeAt(0);
+        let p = plaintext.charCodeAt(i) - a.charCodeAt(0);
+        let c = String.fromCharCode((p + k) % 26 + 65);
+        cipherstring += c;
+    }
+    return cipherstring;
+}
+
+export function capitalize(text){
+    let new_text = "";
+    for(let i of text){
+        new_text += i.toUpperCase();
+    }
+    return new_text;
+}
